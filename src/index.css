@@ -1,0 +1,106 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Manrope", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", "Manrope", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #080b10;
+  --color-navy: #101722;
+  --color-slate-surface: #131b26;
+  --color-panel: #151e2b;
+  --color-line: #1f2a3a;
+  --color-accent-green: #b7e3a0;
+  --color-accent-cyan: #7ec4cf;
+  --color-ink: #f5f7fa;
+  --color-ink-muted: #9aa5b4;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #080b10;
+    color: #f5f7fa;
+    font-family: var(--font-sans);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    outline-color: #b7e3a0;
+  }
+
+  /* Custom sleek scrollbars for dark aerospace UI */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #080b10;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #223044;
+    border-radius: 4px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #30445e;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom hairline range sliders */
+input[type="range"].aero-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  background: #233044;
+  border-radius: 999px;
+  cursor: pointer;
+}
+input[type="range"].aero-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #b7e3a0;
+  border: 2px solid #080b10;
+  box-shadow: 0 0 0 1px rgba(183, 227, 160, 0.45);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+input[type="range"].aero-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"].aero-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #b7e3a0;
+  border: 2px solid #080b10;
+}
+
+/* Subtle dot-grid background for 2D cartographic shell */
+.topo-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(154, 165, 180, 0.12) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
